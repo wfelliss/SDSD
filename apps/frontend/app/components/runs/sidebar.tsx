@@ -34,8 +34,8 @@ function SidebarMenuButton({
       <div className="flex items-center gap-2 w-full">
         <div
           className={cn(
-            "size-4 border-indigo-700 border-2 rounded group-hover:border-indigo-600",
-            isSelected && "bg-indigo-700"
+            "size-4 border-accent-strong border-2 rounded group-hover:border-accent",
+            isSelected && "bg-accent-strong"
           )}
         >
           {isSelected && (
@@ -194,19 +194,25 @@ export function Sidebar({ runs, selectedRunIds, setSelectedRunIds }: SidebarProp
 
             <div className="h-full flex flex-col w-full">
               {/* Header + title */}
-              <div className="p-4 flex flex-col gap-2">
-                <div className="flex items-center gap-x-4">
-                  <img className="w-[30%]" src="/logo-full.png" alt="Logo" />
-                  <h1 className="text-l font-bold tracking-tight text-text-primary whitespace-nowrap">
-                    Telemetry System
-                  </h1>
+              <div className="bg-dark blueprint text-on-dark">
+                <div className="flex items-center gap-x-3 p-4">
+                  <img className="size-14 shrink-0" src="/logo-full.png" alt="" />
+                  <div className="flex flex-col gap-1.5">
+                    <h1 className="heading-display text-lg leading-none">
+                      Sheffield Downhill Racing
+                    </h1>
+                    <p className="label-mono text-on-dark-muted">Telemetry</p>
+                  </div>
                   <button
                     onClick={() => setCollapsed(true)}
-                    className="ml-auto p-2 bg-slate-200 rounded-full hover:bg-slate-300 transition-colors md:hidden"
+                    className="ml-auto p-2 bg-dark-raised rounded-full hover:bg-line-dark transition-colors md:hidden"
                   >
                     <ArrowLeft className="size-4" />
                   </button>
                 </div>
+                <div className="h-1 brand-gradient" />
+              </div>
+              <div className="p-4 flex flex-col gap-2">
                 <h1 className="font-semibold text-xl text-slate-700 whitespace-nowrap">Select runs to compare</h1>
                 <h2 className="text-sm text-slate-500 whitespace-nowrap">You can compare up to 2 runs</h2>
               </div>
@@ -266,7 +272,7 @@ export function Sidebar({ runs, selectedRunIds, setSelectedRunIds }: SidebarProp
             exit={{ x: -50, opacity: 0 }}
             transition={{ duration: 0.3 }}
             onClick={() => setCollapsed(false)}
-            className="fixed top-4 left-4 p-3 bg-slate-800 text-white rounded-full hover:bg-slate-700 z-50 shadow-lg"
+            className="fixed top-4 left-4 p-3 bg-dark text-on-dark rounded-full hover:bg-dark-raised z-50 shadow-lg"
           >
             <ArrowRight className="size-4" />
           </motion.button>
