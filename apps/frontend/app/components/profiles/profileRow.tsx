@@ -101,7 +101,7 @@ export function ProfileRow({ profile: initialProfile, onProfileChange }: Profile
             >
               <button
                 onClick={() => setEditing(true)}
-                className="p-1 hover:bg-blue-100 rounded text-text-secondary hover:text-blue-500 transition-colors"
+                className="p-1 hover:bg-accent/15 rounded text-text-secondary hover:text-accent-strong transition-colors"
               >
                 <EditIcon className="size-4" />
               </button>

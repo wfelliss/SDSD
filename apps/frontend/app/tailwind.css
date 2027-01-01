@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/jetbrains-mono/500.css";
 
 /* Chart Styling */
 @layer base {
@@ -28,6 +31,23 @@
 }
 
 @theme {
+  /* Sheffield Downhill Racing brand tokens, matching the main website.
+     White text on the accent fails WCAG AA: pair it with on-accent. */
+  --color-dark: #0e0f11;
+  --color-dark-surface: #17191c;
+  --color-dark-raised: #202328;
+  --color-on-dark: #f2f2f0;
+  --color-on-dark-muted: #a3a6ad;
+  --color-line-dark: #2c2f35;
+  --color-accent: #38b6ff;
+  --color-accent-strong: #0a6aa6; /* accent for light backgrounds */
+  --color-on-accent: #0e0f11;
+  --color-accent-2: #ff1eaa;
+
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
   --color-page-background-primary: var(--color-zinc-200);
   --color-card-background-primary: var(--color-zinc-50);
   --color-card-background-secondary: var(--color-zinc-200);
@@ -35,6 +55,34 @@
   --color-text-primary: var(--color-zinc-900);
   --color-text-secondary: var(--color-zinc-700);
   --color-text-tertiary: var(--color-zinc-600);
+}
+
+/* Blueprint grid for dark brand panels */
+@utility blueprint {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@utility heading-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+@utility brand-gradient {
+  background-image: linear-gradient(to right, var(--color-accent), var(--color-accent-2));
 }
 
 @layer components {

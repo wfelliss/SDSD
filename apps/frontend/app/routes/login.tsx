@@ -3,8 +3,6 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiClient } from "app/api/client";
 
-const DOT_PATTERN = `url("data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1.5' cy='1.5' r='1.5' fill='hsl(216%2C100%25%2C50%25)' fill-opacity='0.18'/%3E%3C/svg%3E")`;
-
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -28,36 +26,30 @@ export default function Login() {
   };
 
   return (
-    <div
-      className="min-h-screen flex items-center justify-center bg-zinc-100"
-      style={{ backgroundImage: DOT_PATTERN }}
-    >
+    <div className="min-h-screen flex items-center justify-center bg-dark blueprint text-on-dark">
       <div className="w-[90%] mx-auto md:max-w-sm">
         {/* Card */}
-        <div className="bg-zinc-50 rounded-2xl shadow-xl overflow-hidden">
-          {/* Top accent bar — blue + orange gradient matching chart colours */}
-          <div
-            className="h-1.5 w-full"
-            style={{
-              background:
-                "linear-gradient(90deg, hsl(216,100%,50%), hsl(333, 93%, 56%)",
-            }}
-          />
+        <div className="bg-dark-surface border border-line-dark rounded-2xl shadow-xl overflow-hidden">
+          <div className="h-1.5 w-full brand-gradient" />
 
           <div className="px-8 pt-8 pb-10">
             {/* Logo */}
-            <div className="flex justify-center mb-8">
-              <img
-                src="/logo-full.png"
-                alt="SDSD"
-                className="h-12 object-contain"
-              />
+            <div className="flex items-center justify-center gap-4 mb-8">
+              <img src="/logo-full.png" alt="" className="size-20 shrink-0" />
+              <div className="flex flex-col gap-2">
+                <p className="heading-display text-2xl leading-none">
+                  Sheffield
+                  <br />
+                  Downhill Racing
+                </p>
+                <p className="label-mono text-on-dark-muted">Telemetry</p>
+              </div>
             </div>
 
-            <h1 className="text-xl font-bold text-zinc-900 mb-1">
+            <h1 className="text-xl font-bold mb-1">
               Welcome back
             </h1>
-            <p className="text-sm text-zinc-500 mb-6">
+            <p className="text-sm text-on-dark-muted mb-6">
               Sign in to your account to continue
             </p>
 
@@ -65,7 +57,7 @@ export default function Login() {
               <div className="space-y-1">
                 <label
                   htmlFor="email"
-                  className="text-xs font-medium text-zinc-600 uppercase tracking-wider"
+                  className="label-mono text-on-dark-muted"
                 >
                   Email
                 </label>
@@ -77,14 +69,14 @@ export default function Login() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full bg-white border border-zinc-200 rounded-md px-4 py-2.5 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                  className="w-full bg-dark border border-line-dark rounded-md px-4 py-2.5 text-sm text-on-dark placeholder-on-dark-muted/60 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition"
                 />
               </div>
 
               <div className="space-y-1">
                 <label
                   htmlFor="password"
-                  className="text-xs font-medium text-zinc-600 uppercase tracking-wider"
+                  className="label-mono text-on-dark-muted"
                 >
                   Password
                 </label>
@@ -96,19 +88,19 @@ export default function Login() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="w-full bg-white border border-zinc-200 rounded-md px-4 py-2.5 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                  className="w-full bg-dark border border-line-dark rounded-md px-4 py-2.5 text-sm text-on-dark placeholder-on-dark-muted/60 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition"
                 />
               </div>
 
               {error && (
-                <p className="text-xs text-red-600 bg-red-50 border border-red-100 rounded-md px-3 py-2">
+                <p className="text-xs text-red-300 bg-red-950/50 border border-red-900 rounded-md px-3 py-2">
                   {error}
                 </p>
               )}
 
               <button
                 type="submit"
-                className="w-full bg-indigo-700 hover:bg-indigo-600 active:bg-indigo-800 text-white font-semibold text-sm rounded-md py-2.5 transition mt-2"
+                className="w-full bg-accent hover:bg-on-dark text-on-accent font-semibold text-sm rounded-md py-2.5 transition mt-2"
               >
                 Log in
               </button>

@@ -12,6 +12,9 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^6.0.3",
+    "@fontsource/barlow-condensed": "^6.0.3",
+    "@fontsource/jetbrains-mono": "^6.0.3",
     "@headlessui/react": "^2.2.9",
     "@react-router/node": "^7.13.0",
     "@react-router/serve": "^7.13.0",

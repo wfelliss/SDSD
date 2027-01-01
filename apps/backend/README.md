@@ -29,10 +29,15 @@ NestJS backend with Drizzle ORM and PostgreSQL.
 
 4. **Run database migrations:**
 
+   The database scripts live in `packages/database`. From `apps/backend`:
+
    ```bash
-   bun run db:generate
+   cd ../../packages/database
    bun run db:migrate
+   cd ../../apps/backend
    ```
+
+   These scripts do not read `apps/backend/.env`. If your database isn't at the default `postgresql://postgres:password@localhost:5432/nestjs_app`, set `DATABASE_URL` in your shell or in `packages/database/.env`.
 
 5. **Start development server:**
    ```bash
@@ -46,7 +51,10 @@ The API will be available at `http://localhost:3001/api`
 - `bun run dev` - Start development server with hot reload
 - `bun run build` - Build for production
 - `bun run start:prod` - Start production server
-- `bun run db:generate` - Generate database migration files
+
+Run these from `packages/database`:
+
+- `bun run db:generate` - Generate migration files after changing `src/schema.ts`
 - `bun run db:migrate` - Run database migrations
 - `bun run db:studio` - Open Drizzle Studio (database GUI)
 
