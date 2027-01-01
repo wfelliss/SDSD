@@ -249,7 +249,7 @@ export function TrimPopup({ isOpen, run, runJson, onClose, onSave }: TrimPopupPr
           </button>
           <button
             type="button"
-            className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60"
+            className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-on-accent hover:bg-accent/80 disabled:opacity-60"
             onClick={handleSave}
             disabled={!canSave}
           >

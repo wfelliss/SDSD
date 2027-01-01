@@ -19,8 +19,8 @@ async function seed() {
 
   await db.insert(users)
     .values({
-      name: "Admin SD^2",
-      email: "admin@sd-squared.co.uk",
+      name: "Admin SDR",
+      email: "admin@sheffielddownhillracing.co.uk",
       password_hash: passwordHash,
       bio: "Seeded admin",
     })

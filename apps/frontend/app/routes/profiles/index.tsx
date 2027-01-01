@@ -6,7 +6,7 @@ import { Profile } from "@repo/database";
 
 export const meta: MetaFunction = () => {
   return [
-    { title: "Profiles" },
+    { title: "Profiles | Sheffield Downhill Racing" },
     { name: "description", content: "View and manage user profiles" },
   ];
 };

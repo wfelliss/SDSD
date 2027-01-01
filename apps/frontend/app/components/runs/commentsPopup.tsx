@@ -83,7 +83,7 @@ export const CommentsPopup = ({ isOpen, onClose, comments, title, runId = null, 
               </>
             )}
             <button
-              className="ml-2 px-3 py-1 rounded bg-blue-600 text-white text-sm hover:bg-blue-700"
+              className="ml-2 px-3 py-1 rounded bg-accent text-on-accent text-sm hover:bg-accent/80"
               onClick={onClose}
             >
               Close

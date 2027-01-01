@@ -1,6 +1,6 @@
-# Full-Stack Application
+# Sheffield Downhill Racing Telemetry
 
-A modern full-stack application built with Remix, NestJS, PostgreSQL, and Turborepo.
+The Sheffield Downhill Racing (SDR) telemetry app, live at [telemetry.sheffielddownhillracing.co.uk](https://telemetry.sheffielddownhillracing.co.uk). A full-stack application built with Remix, NestJS, PostgreSQL, and Turborepo.
 
 ## 🚀 Quick Start
 
@@ -51,9 +51,10 @@ docker-compose down
 cp apps/backend/.env.example apps/backend/.env
 # Fill this environment file with the contents recieved by Will E
 
-# Generate and run database migrations
-cd apps/backend
-bun run db:generate
+# Run database migrations
+# (uses DATABASE_URL from your shell or packages/database/.env, not apps/backend/.env;
+# defaults to the local Docker database above)
+cd packages/database
 bun run db:migrate
 
 # Optional: Seed database with test data
@@ -90,6 +91,7 @@ This Turborepo includes the following apps and packages:
 
 ### Packages
 
+- **`@repo/database`**: Drizzle schema, migrations and seed script
 - **`@repo/ui`**: Shared React component library
 - **`@repo/eslint-config`**: ESLint configurations
 - **`@repo/typescript-config`**: TypeScript configurations
@@ -135,8 +137,8 @@ bun run build --filter=frontend
 bun run build --filter=backend
 
 # Database
-cd apps/backend
-bun run db:generate          # Generate migrations
+cd packages/database
+bun run db:generate          # Generate migrations after a schema change
 bun run db:migrate           # Run migrations
 bun run db:studio            # Open Drizzle Studio
 bun run seed                 # Seed test data
@@ -165,13 +167,16 @@ apps/
 |
 ├── backend/                # NestJS backend
 │   ├── src/
-│   │   ├── database/       # Database schema & connection
+│   │   ├── database/       # Database connection
 │   │   ├── users/          # Users module
 │   │   └── main.ts         # Application entry
-│   ├── drizzle/            # Generated migrations
-│   └── drizzle.config.ts   # Drizzle configuration
 │
 packages/
+├── database/               # Database schema, migrations & seed script
+│   ├── drizzle/            # Generated migrations
+│   ├── scripts/            # Seed script
+│   ├── src/                # Drizzle schema
+│   └── drizzle.config.ts   # Drizzle configuration
 ├── ui/                     # Shared React components
 ├── eslint-config/          # ESLint configurations
 └── typescript-config/      # TypeScript configurations
